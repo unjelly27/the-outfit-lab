@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Outfit Lab, a personal styling studio and capsule wardrobe.">
+  <title>The Outfit Lab — Styling Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/catalog.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/rendering.js" defer></script>
+  <script src="js/model-view.js" defer></script>
+  <script src="js/wardrobe.js" defer></script>
+  <script src="js/lookbook.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand-lockup">
+        <a class="wordmark" href="index.html">THE OUTFIT LAB</a>
+        <span class="brand-note">A personal styling studio</span>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#studio" aria-current="page">Studio</a>
+        <a href="#lookbook">My Lookbook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell studio" id="studio">
+    <div class="preview">
+      <div class="view-toggle" role="group" aria-label="Outfit preview">
+        <button type="button" id="flat-view" aria-pressed="true">Flat Lay</button>
+        <button type="button" id="model-view" aria-pressed="false">On Model</button>
+      </div>
+      <figure class="canvas" id="studio-canvas" aria-labelledby="look-title">
+        <span class="look-index eyebrow">Look 01 <span></span> <strong id="look-mood">Old Money</strong></span>
+        <div class="outfit" id="outfit"></div>
+        <div id="model-pane" hidden>
+          <div class="model-frame" id="model-frame" hidden>
+            <img class="model-base" alt="Full-body front-facing studio model" width="1024" height="1536">
+            <img data-layer="shoes" alt="" width="1024" height="1536" hidden>
+            <img data-layer="bottoms" alt="" width="1024" height="1536" hidden>
+            <img data-layer="tops" alt="" width="1024" height="1536" hidden>
+            <img data-layer="bags" alt="" width="1024" height="1536" hidden>
+          </div>
+          <div class="model-message" id="model-message" hidden>
+            <p id="model-status" role="status"></p>
+            <button type="button" id="compatible-look">Load a compatible outfit</button>
+          </div>
+        </div>
+        <figcaption aria-live="polite" aria-atomic="true">
+          <h2 id="look-title">The Sunday Edit</h2>
+          <p id="look-caption">Oat knit, soft tailoring &amp; oxblood leather.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <section class="controls" aria-labelledby="studio-title">
+      <h1 id="studio-title" tabindex="-1">Create Your <em>Look</em></h1>
+      <p class="intro">Start with a mood, then build an outfit piece by piece.</p>
+      <fieldset class="mood">
+        <legend class="eyebrow">Style mood</legend>
+        <div class="mood-options" id="moods"></div>
+        <p class="model-note" id="model-note" hidden></p>
+      </fieldset>
+      <section class="wardrobe" aria-labelledby="wardrobe-title">
+        <h2 class="eyebrow" id="wardrobe-title">The wardrobe</h2>
+        <div class="categories" id="categories" aria-label="Clothing categories"></div>
+        <div class="wardrobe-tools">
+          <input id="search" type="search" aria-label="Search clothing" placeholder="Search tops" autocomplete="off">
+          <button type="button" id="favorites" aria-pressed="false">Favorites</button>
+        </div>
+        <ul class="gallery" id="gallery" aria-label="Tops" tabindex="0"></ul>
+        <p class="empty" id="empty" role="status"></p>
+      </section>
+      <div class="actions">
+        <button type="button" id="surprise">Surprise Me</button>
+        <button type="button" class="save" id="save-look">Save This Look</button>
+      </div>
+      <p class="availability" id="save-status" role="status"></p>
+    </section>
+  </main>
+
+  <main class="shell lookbook" id="lookbook" aria-labelledby="lookbook-title" hidden>
+    <h1 id="lookbook-title" tabindex="-1">My Lookbook</h1>
+    <p class="intro">A collection of outfits you’ve made your own.</p>
+    <p class="eyebrow look-count" id="look-count" role="status"></p>
+    <div class="looks" id="looks"></div>
+    <div class="book-empty" id="book-empty">
+      <h2>Your story starts with a look.</h2>
+      <p>Create an outfit you love and save it here.</p>
+      <div class="actions"><button type="button" id="start-styling">Start Styling</button></div>
+    </div>
+  </main>
+
+  <dialog id="save-dialog" aria-labelledby="save-title">
+    <button type="button" class="dialog-close" data-close aria-label="Close">×</button>
+    <form id="save-form">
+      <h2 id="save-title">Give Your Look a Name</h2>
+      <input id="look-name" aria-label="Outfit name" maxlength="40" placeholder="Outfit name" required autofocus>
+      <div class="actions"><button type="button" data-close>Cancel</button><button class="save">Save</button></div>
+      <p class="availability" id="save-error" role="status"></p>
+    </form>
+  </dialog>
+
+  <footer class="shell footer">
+    <span class="wordmark">THE OUTFIT LAB</span>
+    <p>A little room to experiment with style.</p>
+  </footer>
+</body>
+</html>
